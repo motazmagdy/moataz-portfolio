@@ -1,69 +1,139 @@
-import Image from "next/image";
+import {
+  credentials,
+  experience,
+  impact,
+  languages,
+  profile,
+  projects,
+  recognitions,
+  sections,
+  skills,
+} from "@/content/portfolio";
 
+// Phase 1 skeleton: semantic structure and real content only.
+// Layout, navigation dock and visual design arrive in Phases 2 and 3.
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <nav aria-label="Sections" className="px-6 py-4">
+        <ul className="flex flex-wrap gap-4 text-sm text-muted">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="hover:text-foreground">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <main className="mx-auto max-w-3xl space-y-20 px-6 pb-24">
+        <section id="home" aria-labelledby="home-title" className="pt-16">
+          <h1 id="home-title" className="text-4xl font-bold">
+            {profile.shortName}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <p className="mt-2 text-xl text-accent">{profile.title}</p>
+          <p className="mt-1 text-muted">{profile.tagline}</p>
+          <p className="mt-6 leading-relaxed">{profile.summary}</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {impact.map((stat) => (
+              <li key={stat.label}>
+                <p className="text-2xl font-semibold">{stat.value}</p>
+                <p className="text-sm text-muted">{stat.label}</p>
+              </li>
+            ))}
+          </ul>
+          {recognitions.map((r) => (
+            <p key={r.title} className="mt-6 text-sm">
+              Recognition: {r.title} {r.year} · {r.issuer}
+            </p>
+          ))}
+        </section>
+
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title" className="text-2xl font-bold">Experience</h2>
+          <ol className="mt-6 space-y-8">
+            {experience.map((job) => (
+              <li key={job.company}>
+                <h3 className="font-semibold">
+                  {job.role} · {job.company}
+                </h3>
+                <p className="text-sm text-muted">
+                  {job.start} – {job.end}
+                </p>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {job.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-sm text-muted">{job.stack.join(" · ")}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title" className="text-2xl font-bold">Projects</h2>
+          <ul className="mt-6 space-y-8">
+            {projects.map((p) => (
+              <li key={p.name}>
+                <h3 className="font-semibold">{p.name}</h3>
+                <p className="mt-1">{p.summary}</p>
+                <p className="mt-2 text-sm text-muted">{p.stack.join(" · ")}</p>
+                {p.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-accent underline">
+                    {l.label}
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title" className="text-2xl font-bold">Skills</h2>
+          <dl className="mt-6 space-y-4">
+            {skills.map((g) => (
+              <div key={g.group}>
+                <dt className="font-semibold">{g.group}</dt>
+                <dd className="text-muted">{g.items.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="education" aria-labelledby="education-title">
+          <h2 id="education-title" className="text-2xl font-bold">Education, Certifications &amp; Teaching</h2>
+          <ul className="mt-6 space-y-4">
+            {credentials.map((c) => (
+              <li key={c.title}>
+                <p className="text-xs uppercase tracking-wide text-accent">{c.kind}</p>
+                <p className="font-semibold">{c.title}</p>
+                <p className="text-sm text-muted">
+                  {c.issuer} · {c.period}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted">Languages: {languages.join(", ")}</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" className="text-2xl font-bold">Contact</h2>
+          <ul className="mt-6 space-y-2">
+            <li>
+              <a href={`mailto:${profile.email}`} className="text-accent underline">{profile.email}</a>
+            </li>
+            <li>
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="underline">LinkedIn</a>
+            </li>
+            <li>
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+            </li>
+          </ul>
+          <p className="mt-4 text-sm text-muted">Based in {profile.location}</p>
+        </section>
       </main>
-    </div>
+    </>
   );
 }
