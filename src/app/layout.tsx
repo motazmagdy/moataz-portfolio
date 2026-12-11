@@ -8,7 +8,7 @@ const sans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 
 const title = `${profile.shortName} | ${profile.title}`;
 const description =
-  "Frontend Engineer with 3+ years building Angular and React applications in TypeScript.";
+  "Frontend Engineer with 3+ years building Angular and React applications in TypeScript .";
 
 export const metadata: Metadata = {
   title,
